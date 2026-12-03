@@ -1485,7 +1485,7 @@ static void build_subroutines(BuildCtx *ctx)
   |  cmpldi TMP0, 0
   |   li RD, (0+1)*8
   |  beq ->fff_res
-  |   mr CARG2, TMP2
+  |   extsw CARG2, TMP2		// Untagged index, sign-extended for the int32_t (ELFv2).
   |  bl extern lj_tab_getinth		// (GCtab *t, int32_t key)
   |  // Returns cTValue * or NULL.
   |  cmpldi CRET1, 0
